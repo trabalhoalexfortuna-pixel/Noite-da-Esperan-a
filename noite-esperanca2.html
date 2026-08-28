@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Noite da Esperança | AD Brusque</title>
+    <meta name="description" content="Você faz falta aqui. Venha viver uma noite de paz e renovo.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --verde-musgo: #2E7D32;
+            --verde-sage: #81C784;
+            --verde-claro: #E8F5E9;
+            --verde-escuro: #1B5E20;
+            --dourado: #D4AF37;
+            --dourado-claro: #F5E6B8;
+            --branco-suave: #FAFAFA;
+        }
+        
+        html, body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #1B5E20;
+            min-height: 100vh;
+        }
+        
+        /* ===== TELA 1 - CARTÃO SURPRESA ===== */
+        #tela-surpresa {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(160deg, #1B5E20 0%, #2E7D32 25%, #388E3C 50%, #81C784 80%, #A5D6A7 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        
+        #tela-surpresa.saindo {
+            opacity: 0;
+            transform: scale(1.15);
+            pointer-events: none;
+        }
+        
+        /* Detalhes dourados decorativos */
+        .detalhe-dourado {
+            position: absolute;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 50%;
+        }
+        .detalhe-1 { width: 280px; height: 280px; top: -80px; right: -80px; }
+        .detalhe-2 { width: 200px; height: 200px; bottom: -60px; left: -60px; }
+        .detalhe-3 { width: 120px; height: 120px; top: 15%; left: 10%; border-color: rgba(212,175,55,0.08); }
+        
+        .surpresa-conteudo {
+            text-align: center;
+            z-index: 2;
+            animation: fadeIn 1.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .surpresa-icone {
+            margin-bottom: 32px;
+            animation: flutuar 3s ease-in-out infinite;
+        }
+        @keyframes flutuar {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        .surpresa-icone svg {
+            width: 64px; height: 64px;
+            fill: var(--dourado);
+            opacity: 0.85;
+        }
+        
+        .botao-clique {
+            background: linear-gradient(135deg, #D4AF37 0%, #F5E6B8 50%, #D4AF37 100%);
+            color: #1B5E20;
+            border: none;
+            padding: 18px 48px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 32px rgba(212, 175, 55, 0.4), 0 0 0 1px rgba(255,255,255,0.2) inset;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .botao-clique::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%;
+            width: 200%; height: 200%;
+            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.3) 50%, transparent 70%);
+            animation: brilho 3s ease-in-out infinite;
+        }
+        @keyframes brilho {
+            0% { transform: translateX(-100%) translateY(-100%); }
+            50% { transform: translateX(0%) translateY(0%); }
+            100% { transform: translateX(100%) translateY(100%); }
+        }
+        
+        .botao-clique:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 40px rgba(212, 175, 55, 0.55);
+        }
+        
+        .botao-clique:active {
+            transform: scale(0.98);
+        }
+        
+        .surpresa-legenda {
+            margin-top: 24px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 24px;
+            color: var(--dourado-claro);
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        
+        .surpresa-sublegenda {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--verde-claro);
+            opacity: 0.6;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        
+        /* ===== TELA 2 - CONVITE REVELADO ===== */
+        #tela-convite {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        #tela-convite.ativa {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        
+        .convite-bg {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('Editedimage_1787946797446.png');
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+        }
+        
+        .convite-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(27,94,32,0.45) 0%, rgba(27,94,32,0.55) 50%, rgba(27,94,32,0.7) 100%);
+            z-index: 1;
+        }
+        
+        .convite-container {
+            position: relative;
+            z-index: 2;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 0 0 40px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Logo AD no topo */
+        .logo-topo {
+            text-align: center;
+            padding: 36px 0 16px;
+            animation: revelar 0.8s ease 0.3s both;
+        }
+        
+        .logo-ad {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin: 0 auto 10px;
+            border: 2px solid var(--dourado);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+        }
+        .logo-ad img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .logo-topo h1 {
+            font-size: 11px;
+            letter-spacing: 2.5px;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: var(--branco-suave);
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        .logo-topo p {
+            font-size: 13px;
+            color: var(--verde-claro);
+            font-weight: 300;
+            font-style: italic;
+            margin-top: 2px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+        
+        /* Título */
+        .titulo-section {
+            text-align: center;
+            padding: 28px 24px 16px;
+            animation: revelar 0.8s ease 0.5s both;
+        }
+        
+        .titulo-section h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--branco-suave);
+            text-shadow: 0 3px 16px rgba(0,0,0,0.4);
+            line-height: 1.2;
+        }
+        
+        .titulo-section .subtitle {
+            font-size: 17px;
+            color: var(--dourado);
+            font-weight: 500;
+            margin-top: 6px;
+            text-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+        
+        .titulo-section .divisor {
+            width: 40px; height: 2px;
+            background: var(--dourado);
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+        
+        /* Texto */
+        .texto-section {
+            padding: 20px 28px;
+            animation: revelar 0.8s ease 0.7s both;
+        }
+        
+        .texto-card {
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 16px;
+            padding: 20px;
+            text-align: center;
+            font-size: 14px;
+            line-height: 1.75;
+            color: var(--branco-suave);
+            font-weight: 300;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        
+        .texto-card strong {
+            color: var(--dourado-claro);
+            font-weight: 500;
+        }
+        
+        /* Detalhes */
+        .detalhes-section {
+            padding: 16px 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: revelar 0.8s ease 0.9s both;
+        }
+        
+        .detalhe-card {
+            background: rgba(255,255,255,0.12);
+            border: 1px solid rgba(255,255,255,0.18);
+            border-radius: 12px;
+            padding: 14px 18px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+        
+        .detalhe-icone {
+            flex-shrink: 0;
+            width: 34px; height: 34px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--verde-musgo);
+            border-radius: 10px;
+        }
+        .detalhe-icone svg { width: 16px; height: 16px; fill: var(--branco-suave); }
+        
+        .detalhe-info { display: flex; flex-direction: column; }
+        .detalhe-label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--verde-claro); opacity: 0.75; }
+        .detalhe-valor { font-size: 14px; font-weight: 500; color: var(--branco-suave); }
+        
+        /* Botões */
+        .botoes-section {
+            padding: 24px 28px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            animation: revelar 0.8s ease 1.1s both;
+        }
+        
+        .btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 15px;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .btn svg { width: 18px; height: 18px; }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #D4AF37, #E6C84D);
+            color: var(--verde-escuro);
+            box-shadow: 0 4px 20px rgba(212,175,55,0.35);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(212,175,55,0.5); }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.12);
+            color: var(--branco-suave);
+            border: 1px solid rgba(255,255,255,0.25);
+            backdrop-filter: blur(8px);
+        }
+        .btn-secondary:hover { background: rgba(255,255,255,0.2); }
+        
+        .btn-tertiary {
+            background: transparent;
+            color: var(--verde-claro);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .btn-tertiary:hover { background: rgba(255,255,255,0.08); }
+        
+        /* Mensagem rodapé */
+        .rodape-msg {
+            text-align: center;
+            padding: 20px 28px 8px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 22px;
+            color: var(--dourado);
+            font-weight: 600;
+            animation: revelar 0.8s ease 1.3s both;
+        }
+        
+        /* Logos inferiores */
+        .logos-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            padding: 12px 28px 8px;
+            animation: revelar 0.8s ease 1.5s both;
+        }
+        
+        .logo-item {
+            height: 48px;
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-item img { height: 100%; object-fit: contain; border-radius: 6px; }
+        
+        /* Contato */
+        .contato-section {
+            padding: 8px 28px 16px;
+            animation: revelar 0.8s ease 1.7s both;
+        }
+        
+        .contato-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .contato-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--branco-suave);
+            text-decoration: none;
+            font-size: 12px;
+            padding: 7px 12px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            transition: background 0.2s;
+        }
+        .contato-link:hover { background: rgba(255,255,255,0.18); }
+        .contato-link svg { width: 13px; height: 13px; fill: var(--dourado); }
+        
+        .contato-endereco {
+            text-align: center;
+            font-size: 11px;
+            color: var(--verde-claro);
+            opacity: 0.75;
+            margin-top: 10px;
+        }
+        
+        /* Animacao revelar */
+        @keyframes revelar {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Bloquear acesso desktop */
+        @media (min-width: 768px) {
+            #tela-surpresa, #tela-convite {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+            #tela-surpresa::after, #tela-convite::after {
+                content: '📱 Este convite é exclusivo para celular';
+                position: absolute;
+                bottom: 40px;
+                left: 50%;
+                transform: translateX(-50%);
+                font-size: 14px;
+                color: var(--verde-claro);
+                opacity: 0.7;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- ===== TELA 1 - SURPRESA ===== -->
+    <div id="tela-surpresa">
+        <div class="detalhe-dourado detalhe-1"></div>
+        <div class="detalhe-dourado detalhe-2"></div>
+        <div class="detalhe-dourado detalhe-3"></div>
+        
+        <div class="surpresa-conteudo">
+            <div class="surpresa-icone">
+                <svg viewBox="0 0 24 24"><path d="M12,15.39L8.24,17.66L9.23,13.38L5.91,10.5L10.29,10.13L12,6.09L13.71,10.13L18.09,10.5L14.77,13.38L15.76,17.66M22,9.24L14.81,8.63L12,2L9.19,8.63L2,9.24L7.45,14.14L5.82,21L12,17.27L18.18,21L16.54,14.14L22,9.24Z"/></svg>
+            </div>
+            <button class="botao-clique" onclick="abrirConvite()">Clique Aqui</button>
+            <div class="surpresa-legenda">Para alguém muito especial</div>
+            <div class="surpresa-sublegenda">🌿 Toque para abrir 🌿</div>
+        </div>
+    </div>
+    
+    <!-- ===== TELA 2 - CONVITE ===== -->
+    <div id="tela-convite">
+        <div class="convite-bg"></div>
+        <div class="convite-overlay"></div>
+        
+        <div class="convite-container">
+            <!-- Logo AD topo -->
+            <div class="logo-topo">
+                <div class="logo-ad">
+                    <img src="Design_sem_nome_31_.png" alt="Logo AD Brusque">
+                </div>
+                <h1>Assembleia de Deus em Brusque</h1>
+                <p>Tem o prazer de convidar você para a:</p>
+            </div>
+            
+            <!-- Título -->
+            <div class="titulo-section">
+                <h2>Noite da Esperança</h2>
+                <div class="subtitle">Você faz falta aqui.</div>
+                <div class="divisor"></div>
+            </div>
+            
+            <!-- Texto -->
+            <div class="texto-section">
+                <div class="texto-card">
+                    Às vezes, a vida nos afasta de lugares que um dia chamamos de <strong>casa</strong>. Mas queremos que você saiba: a porta está sempre aberta e o seu lugar continua guardado. Queremos te reencontrar e compartilhar uma noite de <strong>paz, renovo e alegria</strong>. Venha como você está, será uma honra ter você conosco novamente.
+                </div>
+            </div>
+            
+            <!-- Detalhes -->
+            <div class="detalhes-section">
+                <div class="detalhe-card">
+                    <div class="detalhe-icone">
+                        <svg viewBox="0 0 24 24"><path d="M19,4H18V2H16V4H8V2H6V4H5A2,2 0 0,0 3,6V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V6A2,2 0 0,0 19,4M19,20H5V10H19V20M19,8H5V6H19V8Z"/></svg>
+                    </div>
+                    <div class="detalhe-info">
+                        <span class="detalhe-label">Data</span>
+                        <span class="detalhe-valor">13 de setembro de 2026</span>
+                    </div>
+                </div>
+                <div class="detalhe-card">
+                    <div class="detalhe-icone">
+                        <svg viewBox="0 0 24 24"><path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,1 22,12A10,10 0 0,1 12,22C6.47,22 2,17.5 2,12A10,10 0 0,1 12,2M12.5,7V12.25L17,14.92L16.25,16.15L11,13V7H12.5Z"/></svg>
+                    </div>
+                    <div class="detalhe-info">
+                        <span class="detalhe-label">Horário</span>
+                        <span class="detalhe-valor">18:30 horas</span>
+                    </div>
+                </div>
+                <div class="detalhe-card">
+                    <div class="detalhe-icone">
+                        <svg viewBox="0 0 24 24"><path d="M12,11.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 17,11.5A2.5,2.5 0 0,1 14.5,14A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></svg>
+                    </div>
+                    <div class="detalhe-info">
+                        <span class="detalhe-label">Local</span>
+                        <span class="detalhe-valor">Igreja Assembleia de Deus</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Botões -->
+            <div class="botoes-section">
+                <a href="https://wa.me/554733512458?text=Olá!%20Vou%20estar%20presente%20na%20Noite%20da%20Esperança%20dia%2013/09%20🌿" 
+                   target="_blank" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47,14.38C17.21,14.25 15.86,13.59 15.62,13.5C15.38,13.41 15.21,13.37 15.03,13.63C14.85,13.88 14.34,14.5 14.19,14.67C14.04,14.84 13.88,14.86 13.63,14.73C13.38,14.6 12.47,14.31 11.39,13.36C10.55,12.62 10,11.71 9.85,11.46C9.7,11.21 9.83,11.07 9.96,10.94C10.08,10.82 10.21,10.63 10.33,10.48C10.45,10.33 10.5,10.22 10.59,10.05C10.68,9.88 10.63,9.73 10.57,9.6C10.5,9.47 9.97,8.12 9.75,7.58C9.53,7.05 9.31,7.13 9.15,7.12C9,7.11 8.82,7.11 8.65,7.11C8.47,7.11 8.19,7.18 7.95,7.43C7.71,7.69 7.04,8.32 7.04,9.66C7.04,11 7.97,12.3 8.11,12.47C8.24,12.64 10,15.34 12.79,16.56C13.5,16.87 14.05,17.05 14.48,17.19C15.19,17.42 15.84,17.38 16.35,17.31C16.92,17.23 18.11,16.64 18.36,16C18.6,15.36 18.6,14.81 18.53,14.69C18.46,14.57 18.28,14.5 18.03,14.38M12.05,21.5C10.08,21.5 8.13,20.97 6.43,19.97L6,19.71L2.91,20.52L3.74,17.5L3.46,17.06C2.37,15.33 1.79,13.32 1.79,11.25C1.79,5.8 6.41,1.42 11.86,1.42C14.5,1.42 16.98,2.45 18.85,4.32C20.72,6.19 21.74,8.67 21.74,11.31C21.74,16.76 17.5,21.5 12.05,21.5M12.03,0C5.46,0 0,5.46 0,12.03C0,14.36 0.61,16.63 1.77,18.63L0,24L5.5,22.26C7.43,23.32 9.62,23.88 11.85,23.88C18.42,23.88 23.88,18.42 23.88,11.85C23.88,8.67 22.64,5.68 20.42,3.46C18.2,1.24 15.21,0 12.03,0Z"/></svg>
+                    Confirmar Presença
+                </a>
+                <a href="https://www.google.com/maps/search/?api=1&query=Av.+Primeiro+de+Maio+210+Centro+Brusque+SC" 
+                   target="_blank" class="btn btn-secondary">
+                    <svg viewBox="0 0 24 24" fill="#FAFAFA"><path d="M12,11.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 17,11.5A2.5,2.5 0 0,1 14.5,14A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22C12,22 19,14.25 19,9A7,7 0 0,0 12,2Z"/></svg>
+                    Como Chegar
+                </a>
+                <button onclick="compartilhar()" class="btn btn-tertiary">
+                    <svg viewBox="0 0 24 24" fill="#E8F5E9"><path d="M18,16.08C17.24,16.08 16.56,16.38 16.04,16.85L8.91,12.7C8.96,12.47 9,12.24 9,12C9,11.76 8.96,11.53 8.91,11.3L15.96,7.2C16.5,7.69 17.21,8 18,8A3,3 0 0,0 21,5A3,3 0 0,0 18,2A3,3 0 0,0 15,5C15,5.24 15.04,5.47 15.09,5.7L8.04,9.81C7.5,9.31 6.79,9 6,9A3,3 0 0,0 3,12A3,3 0 0,0 6,15C6.79,15 7.5,14.69 8.04,14.19L15.16,18.34C15.11,18.55 15.08,18.77 15.08,19A3,3 0 0,0 18,22A3,3 0 0,0 21,19A3,3 0 0,0 18,16.08Z"/></svg>
+                    Compartilhar Convite
+                </button>
+            </div>
+            
+            <!-- Mensagem rodapé -->
+            <div class="rodape-msg">
+                Tranquiliza seu coração<br>Estamos te esperando
+            </div>
+            
+            <!-- Logos -->
+            <div class="logos-section">
+                <div class="logo-item">
+                    <img src="Design_sem_nome_31_.png" alt="AD Brusque">
+                </div>
+                <div class="logo-item">
+                    <img src="Logo_oficial_1_.png" alt="Missão Resgate">
+                </div>
+            </div>
+            
+            <!-- Contato -->
+            <div class="contato-section">
+                <div class="contato-links">
+                    <a href="https://instagram.com/adbrusque" target="_blank" class="contato-link">
+                        <svg viewBox="0 0 24 24"><path d="M7.8,2H16.2C19.4,2 22,4.6 22,7.8V16.2A5.8,5.8 0 0,1 16.2,22H7.8C4.6,22 2,19.4 2,16.2V7.8A5.8,5.8 0 0,1 7.8,2M7.6,4A3.6,3.6 0 0,0 4,7.6V16.4C4,18.39 5.61,20 7.6,20H16.4A3.6,3.6 0 0,0 20,16.4V7.6C20,5.61 18.39,4 16.4,4H7.6M17.25,5.5A1.25,1.25 0 0,1 18.5,6.75A1.25,1.25 0 0,1 17.25,8A1.25,1.25 0 0,1 16,6.75A1.25,1.25 0 0,1 17.25,5.5M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9Z"/></svg>
+                        @ADBRUSQUE
+                    </a>
+                    <a href="https://wa.me/554733512458" target="_blank" class="contato-link">
+                        <svg viewBox="0 0 24 24"><path d="M17.47,14.38C17.21,14.25 15.86,13.59 15.62,13.5C15.38,13.41 15.21,13.37 15.03,13.63C14.85,13.88 14.34,14.5 14.19,14.67C14.04,14.84 13.88,14.86 13.63,14.73C13.38,14.6 12.47,14.31 11.39,13.36C10.55,12.62 10,11.71 9.85,11.46C9.7,11.21 9.83,11.07 9.96,10.94C10.08,10.82 10.21,10.63 10.33,10.48C10.45,10.33 10.5,10.22 10.59,10.05C10.68,9.88 10.63,9.73 10.57,9.6C10.5,9.47 9.97,8.12 9.75,7.58C9.53,7.05 9.31,7.13 9.15,7.12C9,7.11 8.82,7.11 8.65,7.11C8.47,7.11 8.19,7.18 7.95,7.43C7.71,7.69 7.04,8.32 7.04,9.66C7.04,11 7.97,12.3 8.11,12.47C8.24,12.64 10,15.34 12.79,16.56C13.5,16.87 14.05,17.05 14.48,17.19C15.19,17.42 15.84,17.38 16.35,17.31C16.92,17.23 18.11,16.64 18.36,16C18.6,15.36 18.6,14.81 18.53,14.69C18.46,14.57 18.28,14.5 18.03,14.38M12.05,21.5C10.08,21.5 8.13,20.97 6.43,19.97L6,19.71L2.91,20.52L3.74,17.5L3.46,17.06C2.37,15.33 1.79,13.32 1.79,11.25C1.79,5.8 6.41,1.42 11.86,1.42C14.5,1.42 16.98,2.45 18.85,4.32C20.72,6.19 21.74,8.67 21.74,11.31C21.74,16.76 17.5,21.5 12.05,21.5M12.03,0C5.46,0 0,5.46 0,12.03C0,14.36 0.61,16.63 1.77,18.63L0,24L5.5,22.26C7.43,23.32 9.62,23.88 11.85,23.88C18.42,23.88 23.88,18.42 23.88,11.85C23.88,8.67 22.64,5.68 20.42,3.46C18.2,1.24 15.21,0 12.03,0Z"/></svg>
+                        47 3351 2458
+                    </a>
+                    <a href="https://adbrusque.com" target="_blank" class="contato-link">
+                        <svg viewBox="0 0 24 24"><path d="M10.59,13.41C11,13.8 11.5,14 12,14C12.5,14 13,13.8 13.41,13.41L20.71,6.12C21.1,5.73 21.1,5.09 20.71,4.71C20.32,4.32 19.68,4.32 19.29,4.71L12,12L4.71,4.71C4.32,4.32 3.68,4.32 3.29,4.71C2.9,5.09 2.9,5.73 3.29,6.12L10.59,13.41Z"/></svg>
+                        adbrusque.com
+                    </a>
+                </div>
+                <div class="contato-endereco">Av. Primeiro de Maio, 210 - Centro - Brusque SC</div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function abrirConvite() {
+            const surpresa = document.getElementById('tela-surpresa');
+            const convite = document.getElementById('tela-convite');
+            
+            // Efeito de saída da tela surpresa
+            surpresa.classList.add('saindo');
+            
+            // Revela o convite
+            setTimeout(() => {
+                surpresa.style.display = 'none';
+                convite.classList.add('ativa');
+            }, 1200);
+        }
+        
+        function compartilhar() {
+            const url = window.location.href;
+            const titulo = 'Noite da Esperança - AD Brusque';
+            const texto = 'Você faz falta aqui. Venha viver uma noite de paz e renovo! 🌿 13/09 às 18:30h';
+            
+            if (navigator.share) {
+                navigator.share({ title: titulo, text: texto, url: url })
+                    .catch(() => copiarLink(url));
+            } else {
+                copiarLink(url);
+            }
+        }
+        
+        function copiarLink(url) {
+            const input = document.createElement('input');
+            input.value = url;
+            document.body.appendChild(input);
+            input.select();
+            document.execCommand('copy');
+            document.body.removeChild(input);
+            alert('Link copiado! Cole no WhatsApp para compartilhar.');
+        }
+    </script>
+</body>
+</html>
